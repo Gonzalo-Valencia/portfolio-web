@@ -131,7 +131,7 @@ function closeOnOutsideClick(event) {
 
 
 
-// To add the header
+/* ----------------------------- To add the header ----------------------------- */
 document.addEventListener("DOMContentLoaded", function() {
     fetch('header.html')
         .then(response => {
@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
-// To add the footer
+/* ----------------------------- To add the footer  ----------------------------- */
 document.addEventListener("DOMContentLoaded", function() {
   fetch('footer.html')
     .then(response => {
