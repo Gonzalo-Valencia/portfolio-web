@@ -355,7 +355,7 @@ header nav a.active {
 
 /* ----------------- FOR THE INFO ----------------- */
 
-.info {
+/* .info {
     box-sizing: border-box;
     display: flex;
     align-items: flex-start;
@@ -372,10 +372,43 @@ header nav a.active {
     font-family: Apple-Garamond;
     font-weight: lighter;
     font-size: 1.6em;
+} */
+
+.info {
+    display: grid;
+    grid-template-areas:
+    "text-info image-info";
+    /* grid-template-columns: minmax(120px, 3fr) minmax(120px, 1fr); */
+    /* grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); */
+    grid-template-columns: 65fr 35fr;
+
+    gap:40px;
+
+    padding-top:30px;
+    padding-bottom:30px;
+    padding-left: max(25px, calc(15vw - 60px)); 
+    padding-right: max(25px, calc(15vw - 60px));
+    
+
+    color:whitesmoke;
+    font-family: Apple-Garamond;
+    font-weight: lighter;
+    font-size: 1.6em;
+}
+
+@media (max-width: 700px) {
+    .info {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "text-info"
+            "image-info";
+            row-gap:0px;
+    }
 }
 
 .info h2{
     font-weight: normal;
+    margin-top:0px;
 }
 .info p{
     font-weight: light;
@@ -393,11 +426,13 @@ header nav a.active {
 
 
 .info .text-info{
-    width: 65%;
+    /* width: 65%; */
+    grid-area: text-info;
 }
 
 .info .image-info{
-    width: 35%;
+    grid-area: image-info;
+    /* width: 35%; */
 }
 
 .info .image-info img{
@@ -413,8 +448,20 @@ nav{
     padding-bottom: 10px;
 }
 
+.link-gallery {
+    display: grid;
+    grid-template-columns:repeat(5, 1fr);
+
+    gap:20px;
+
+    padding-left: max(25px, calc(50vw - 200px));
+    padding-right: max(25px, calc(50vw - 200px));
+
+}
+
+
 .link-gallery a {
-    margin: 0 15px;
+/*     margin: 0 15px; */
     text-decoration: none;
 }
 
@@ -437,6 +484,6 @@ footer p {
     color:whitesmoke;
     opacity: 0.80;
 
-    margin-right:20px;
-    margin-left:20px;
+    margin-right:15px;
+    margin-left:15px;
 }
