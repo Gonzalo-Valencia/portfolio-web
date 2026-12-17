@@ -262,14 +262,13 @@ header nav a.active {
 /* ----------------- FOR THE MAIN GALLERY ----------------- */
 
 /* This part is for hiding it on load: */
-.gallery {
+/* .gallery {
     opacity: 0;
 }
 
 .gallery.loaded {
     opacity: 1;
-/*     transition: opacity 0.2s ease; */
-}
+} */
 
 
 .gallery {

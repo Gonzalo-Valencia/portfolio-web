@@ -56,10 +56,7 @@ function resizeGallery() {
     });
 }
 /* ----------------------------- For showing the gallery after it has loaded ----------------------------- */
-
-
-
-async function initGallery() {
+/* async function initGallery() {
     const gallery = document.querySelector('.gallery');
     const images = [...gallery.querySelectorAll('img')];
 
@@ -80,10 +77,10 @@ async function initGallery() {
 
     // Reveal the gallery
     gallery.classList.add('loaded');
-}
+} */
 
 
-window.addEventListener('load', initGallery);
+/* window.addEventListener('load', initGallery); */
 
 
 
