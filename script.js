@@ -55,6 +55,35 @@ function resizeGallery() {
         }
     });
 }
+/* ----------------------------- For showing the gallery after it has loaded ----------------------------- */
+
+
+
+async function initGallery() {
+    const gallery = document.querySelector('.gallery');
+    const images = [...gallery.querySelectorAll('img')];
+
+    // Wait until all images have loaded
+    await Promise.all(
+        images.map(img => {
+            if (img.complete) return Promise.resolve();
+
+            return new Promise(resolve => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+            });
+        })
+    );
+
+    // Calculate and apply image sizes
+    resizeGallery();
+
+    // Reveal the gallery
+    gallery.classList.add('loaded');
+}
+
+
+window.addEventListener('load', initGallery);
 
 
 
@@ -65,6 +94,7 @@ let galleryIndex = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
     
+    
 
     galleryImages = document.querySelectorAll(".gallery-img:not(video)");
 
@@ -72,7 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
     window.openImage = function(n) {
         galleryIndex = n;
 
-        document.getElementById("lightbox").style.display = "flex";
+        document.getElementById("lightbox").style.display = "grid";
+
+            
         updateImage();
     };
 
@@ -201,3 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/\.[^/.]+$/, ".webp");
     });
 });
+
+
+
+

@@ -117,9 +117,9 @@ header nav a.active {
 }
 
 /* ----------------- FOR THE PORTFOLIO ----------------- */
-.portfolio {
+/* .portfolio {
     color:whitesmoke;
-        box-sizing: border-box;
+    box-sizing: border-box;
     display: flex;
     align-items: flex-start;
     width: 100%;
@@ -133,15 +133,77 @@ header nav a.active {
     color:whitesmoke;
     text-decoration: none;
 }
+*/
+.portfolio {
+    gap:20px;
+    padding: 30px;
+    
 
+    color:whitesmoke;
+    font-family: Apple-Garamond;
+    font-weight: lighter;
+    font-size: 1.6em;
+}
 
-.portfolio .text-info{
-    width: 20%;
+.portfolio {
+    display: grid;
+    grid-template-areas:
+    "image-info text-info";
+    grid-template-columns: 65fr 35fr;
+}
+
+.portfolio:nth-child(even) {
+    display: grid;
+    grid-template-areas:
+    "text-info image-info";
+    grid-template-columns: 35fr 65fr;
 }
 
 .portfolio .image-info{
-    width: 80%;
+    grid-area: image-info;
 }
+
+.portfolio .text-info {
+    grid-area: text-info
+}
+
+
+@media (max-width: 700px) {
+    .portfolio {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "subtitle"
+            "image-info"
+            "description";
+            row-gap:0px;
+    }
+    .portfolio:nth-child(even) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "subtitle"
+            "image-info"
+            "description";
+            row-gap:0px;
+    }
+
+    .portfolio .text-info {
+        display: contents;
+    }
+
+    .portfolio h1 {
+        grid-area: title;
+    }
+    .portfolio h5 {
+        grid-area: subtitle;
+    }
+    .portfolio p {
+        grid-area: description;
+    }
+
+}
+
 
 .portfolio .image-info img{
     height: auto;
@@ -153,15 +215,16 @@ header nav a.active {
     height: auto;
 }
 
+
 .portfolio .gallery-img:hover {
     transform: scale(1.01);
 }
 
 .portfolio h1 {
-    font-size: 3em;
-    line-height: 30px;
-    margin: 0px;
-    margin-bottom: 20px;
+    font-size: max(4vw,35px);
+    line-height: 3vw;
+    margin-top: 0px;
+    margin-bottom: 5px;
     color:whitesmoke;
     opacity:90%;
 
@@ -171,10 +234,10 @@ header nav a.active {
 }
 
 .portfolio h5 {
-    font-size: 1em;
+    font-size: max(1.7vw, 15px);
     line-height: 0px;
-    margin: 0px;
-    margin-top: 15px;
+    margin-bottom: 0px;
+    margin-top: 20px;
     color:whitesmoke;
     opacity:90%;
 
@@ -183,20 +246,32 @@ header nav a.active {
 
 }
 .portfolio p {
-    font-size: 1.2em;
+    font-size: 0.7em;
     margin: 0px;
     color:whitesmoke;
     opacity:90%;
     font-family: Geo-sans-light;
     
     margin-bottom: 15px;
-    margin-top: 15px;
+    margin-top: 10px;
 
     text-align: justify;
     text-justify: inter-word;
 }
 
 /* ----------------- FOR THE MAIN GALLERY ----------------- */
+
+/* This part is for hiding it on load: */
+.gallery {
+    opacity: 0;
+}
+
+.gallery.loaded {
+    opacity: 1;
+/*     transition: opacity 0.2s ease; */
+}
+
+
 .gallery {
   display: flex;
   flex-wrap: wrap;
@@ -207,77 +282,135 @@ header nav a.active {
 .gallery img {
   width: auto;   /* Width is a percentage of the page (fewer per row as screen shrinks) */
   height: var(--row-height, 25vw);
+
+  
   object-fit: cover;
 }
 
 .gallery-img {
     /* width: 200px; */
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .gallery-img:hover {
     transform: scale(1.05);
 }
 
-/* Fullscreen background */
+/* ----------------- FOR THE LIGHTBOX ----------------- */
 #lightbox {
-    display: none;
-    position: fixed;
-    z-index: 999;
-    top: 0;
-    left: 0;
+    display: none; /* This is changed to grid when clicking */
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 1fr 15fr;
+    grid-template-areas: 
+    ". . close "
+    "arrow-left image arrow-right";
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.9);
-
-    justify-content: center;
-    align-items: center;
+    
+    position: fixed;
+    top: 0;
+    left: 0;    
+    z-index: 9999;
+    
+    padding-bottom: 20px;
+    box-sizing: border-box;
+/*     align-items: center; */
 }
+
+
 
 /* Expanded image */
 #expanded-img {
     max-width: 95%;
-    max-height: 95%;
+    max-height: 95vh;
     object-fit: contain;
+    grid-area: image;
+
+    align-self: center;
+    justify-self: center;
+
+    transform: translateY(-20px);
+
+/*     border: 2px dashed white; */
 }
 
 /* Navigation arrows */
 .arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-
-    background: transparent;
+    font-size: min(6em, 15vw);
     color: white;
+    background: transparent;
     border: none;
-    font-size: 60px;
-    cursor: pointer;
-    padding: 20px;
-}
 
+    max-height: 95%;
+    align-self: center;
+    transform: translateY(-20px);
+    
+
+
+}
 .prev {
-    left: 20px;
-}
+    grid-area: arrow-left;
 
+    padding-left:3vw;
+    justify-self:left;
+}
 .next {
-    right: 20px;
-}
+    grid-area: arrow-right;
 
+    padding-right:3vw;
+    justify-self:right;
+}
 .arrow:hover {
     color: #aaa;
 }
 
 /* Close button */
 .close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
     color: white;
-    font-size: 60px;
-    cursor: pointer;
+    font-size: min(5em, 12vw);
+    line-height: 3vw;
+    margin-top:15px;
+    margin-right:2vw;
+    background: transparent;
+
+    grid-area: close;
+
+
+    align-self: end;
+    justify-self: end;
+}
+.close:hover {
+    color: #aaa;
 }
 
+@media (max-width: 600px) {
+    #lightbox {
+        grid-template-columns: 1fr auto ;
+        grid-template-rows: 1fr 1fr 2fr;
+        grid-template-areas: 
+        "close close"
+        "image image"
+        "arrow-left arrow-right";
+    }
+
+    .close {
+/*             transform: translateY(-40px); */
+        margin-top:4vw;
+        align-self: start;
+    }
+
+    #expanded-img {
+        transform: translateY(0px); 
+
+    }
+
+    .arrow {
+        transform: translateY(0px);
+        align-self: end;
+    }
+}
 /* ----------------- FOR THE GRIDS ----------------- */
 .art-grid {
   display: flex;
